@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard · HMS{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">Admin</p>
+        <h1>Hospital Control Center</h1>
+    </div>
+    <form class="search" method="get">
+        <input name="q" value="{{ term }}" placeholder="Search users or appointments">
+        <button class="button small" type="submit">Search</button>
+    </form>
+</section>
+
+<section class="grid two">
+    <form class="panel" method="post">
+        <h2>Add Doctor</h2>
+        <label>Name<input name="name" required></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Contact<input name="contact"></label>
+        <label>Specialty<input name="specialty" required></label>
+        <label>Consultation Fee<input name="fee" type="number" min="0" required></label>
+        <label>Password<input name="password" type="password" required></label>
+        <button class="button" type="submit">Add Doctor</button>
+    </form>
+
+    <div class="panel">
+        <h2>Records</h2>
+        <dl class="details">
+            <dt>Users</dt><dd>{{ users|length }}</dd>
+            <dt>Appointments</dt><dd>{{ appointments|length }}</dd>
+            <dt>Contact Messages</dt><dd>{{ contacts|length }}</dd>
+        </dl>
+    </div>
+</section>
+
+<section>
+    <h2>Users</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Role</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Contact</th>
+                    <th>Specialty</th>
+                    <th>Fee</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.role }}</td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.contact or "-" }}</td>
+                    <td>{{ user.specialty or "-" }}</td>
+                    <td>{% if user.role == "doctor" %}Rs. {{ user.fee }}{% else %}-{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2>Appointments and Bills</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Status</th>
+                    <th>Bill</th>
+                    <th>Prescription</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in appointments %}
+                <tr>
+                    <td>{{ item.appointment_date }} {{ item.appointment_time }}</td>
+                    <td>{{ item.patient_name }}</td>
+                    <td>{{ item.doctor_name }}</td>
+                    <td><span class="status {{ item.status|lower }}">{{ item.status }}</span></td>
+                    <td>
+                        {{ item.bill_status }} · Rs. {{ item.fee }} · {{ item.receipt_no }}
+                        {% if item.bill_status == "Unpaid" and item.status != "Cancelled" %}
+                        <form method="post" action="{{ url_for('pay_bill', bill_id=item.bill_id) }}">
+                            <button class="button small" type="submit">Mark Paid</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                    <td>{{ item.notes or "Pending" }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6">No appointments found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2>Contact Messages</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                    <th>Received</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for contact in contacts %}
+                <tr>
+                    <td>{{ contact.name }}</td>
+                    <td>{{ contact.email }}</td>
+                    <td>{{ contact.message }}</td>
+                    <td>{{ contact.created_at }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="4">No contact messages.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

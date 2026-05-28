@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Hospital Management System{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Task 2 Project</p>
+        <h1>Hospital Management System</h1>
+        <p class="lead">A role-based web app for patients, doctors, appointments, billing, prescriptions, search, and admin control.</p>
+        <div class="actions">
+            <a class="button" href="{{ url_for('login') }}">Open Dashboard</a>
+            <a class="button ghost" href="{{ url_for('register') }}">Register Patient</a>
+        </div>
+    </div>
+    <div class="hero-panel">
+        <div class="metric"><strong>{{ stats.patients }}</strong><span>Patients</span></div>
+        <div class="metric"><strong>{{ stats.doctors }}</strong><span>Doctors</span></div>
+        <div class="metric"><strong>{{ stats.appointments }}</strong><span>Appointments</span></div>
+        <div class="metric"><strong>{{ stats.prescriptions }}</strong><span>Prescriptions</span></div>
+    </div>
+</section>
+
+<section class="grid two">
+    <div>
+        <h2>Available Doctors</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Specialty</th>
+                        <th>Fee</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doctor in doctors %}
+                    <tr>
+                        <td>{{ doctor.name }}</td>
+                        <td>{{ doctor.specialty }}</td>
+                        <td>Rs. {{ doctor.fee }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <form class="panel" method="post" action="{{ url_for('contact') }}">
+        <h2>Hospital Desk</h2>
+        <label>Name<input name="name" required></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Message<textarea name="message" rows="4" required></textarea></label>
+        <button class="button" type="submit">Send Message</button>
+    </form>
+</section>
+{% endblock %}

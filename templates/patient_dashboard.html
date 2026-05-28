@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Patient Dashboard · HMS{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">Patient</p>
+        <h1>Appointments and Billing</h1>
+    </div>
+</section>
+
+<section class="grid two">
+    <form class="panel" method="post">
+        <h2>Book Appointment</h2>
+        <label>Doctor
+            <select name="doctor_id" required>
+                <option value="">Select doctor</option>
+                {% for doctor in doctors %}
+                <option value="{{ doctor.id }}">{{ doctor.name }} - {{ doctor.specialty }} - Rs. {{ doctor.fee }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Date<input name="appointment_date" type="date" min="{{ today }}" required></label>
+        <label>Time<input name="appointment_time" type="time" required></label>
+        <button class="button" type="submit">Book Appointment</button>
+    </form>
+
+    <div class="panel">
+        <h2>Profile</h2>
+        <dl class="details">
+            <dt>Name</dt><dd>{{ g.user.name }}</dd>
+            <dt>Email</dt><dd>{{ g.user.email }}</dd>
+            <dt>Contact</dt><dd>{{ g.user.contact }}</dd>
+            <dt>Gender</dt><dd>{{ g.user.gender }}</dd>
+        </dl>
+    </div>
+</section>
+
+<section>
+    <h2>Appointment History</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Doctor</th>
+                    <th>Specialty</th>
+                    <th>Fee</th>
+                    <th>Status</th>
+                    <th>Bill</th>
+                    <th>Prescription</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in appointments %}
+                <tr>
+                    <td>{{ item.appointment_date }} {{ item.appointment_time }}</td>
+                    <td>{{ item.doctor_name }}</td>
+                    <td>{{ item.specialty }}</td>
+                    <td>Rs. {{ item.fee }}</td>
+                    <td><span class="status {{ item.status|lower }}">{{ item.status }}</span></td>
+                    <td>
+                        {{ item.bill_status }}
+                        {% if item.bill_status == "Unpaid" and item.status != "Cancelled" %}
+                        <form method="post" action="{{ url_for('pay_bill', bill_id=item.bill_id) }}">
+                            <button class="button small" type="submit">Pay</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if item.notes %}
+                            {{ item.disease }}: {{ item.notes }}
+                        {% else %}
+                            Pending
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if item.status == "Booked" %}
+                        <form method="post" action="{{ url_for('cancel_appointment', appointment_id=item.id) }}">
+                            <button class="button small danger" type="submit">Cancel</button>
+                        </form>
+                        {% else %}
+                        -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="8">No appointments yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

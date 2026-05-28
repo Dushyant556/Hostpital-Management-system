@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard · HMS{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">Doctor</p>
+        <h1>{{ g.user.name }}</h1>
+        <p class="muted">{{ g.user.specialty }} · Fee Rs. {{ g.user.fee }}</p>
+    </div>
+    <form class="search" method="get">
+        <input name="q" value="{{ term }}" placeholder="Search patient, contact, status">
+        <button class="button small" type="submit">Search</button>
+    </form>
+</section>
+
+<section>
+    <h2>Assigned Appointments</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Patient</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Prescription</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in appointments %}
+                <tr>
+                    <td>{{ item.appointment_date }} {{ item.appointment_time }}</td>
+                    <td>{{ item.patient_name }}</td>
+                    <td>{{ item.patient_contact }}</td>
+                    <td><span class="status {{ item.status|lower }}">{{ item.status }}</span></td>
+                    <td>
+                        <form class="inline-form" method="post" action="{{ url_for('prescribe', appointment_id=item.id) }}">
+                            <input name="disease" value="{{ item.disease or '' }}" placeholder="Disease" required>
+                            <input name="allergy" value="{{ item.allergy or 'None' }}" placeholder="Allergy" required>
+                            <input name="notes" value="{{ item.notes or '' }}" placeholder="Medicine and advice" required>
+                            <button class="button small" type="submit">Save</button>
+                        </form>
+                    </td>
+                    <td>
+                        {% if item.status == "Booked" %}
+                        <form method="post" action="{{ url_for('cancel_appointment', appointment_id=item.id) }}">
+                            <button class="button small danger" type="submit">Cancel</button>
+                        </form>
+                        {% else %}
+                        -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6">No assigned appointments.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
