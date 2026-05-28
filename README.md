@@ -53,9 +53,4 @@ templates/
 static/
 tests/
 requirements.txt
-_PYTHON.pdf
 ```
-
-## Internship Submission Notes
-
-The generated `_PYTHON.pdf` documents the Task 2 completion, architecture, function development, testing approach, and learning outcomes. The original assignment brief is preserved as `_PYTHON_original_task_brief.pdf`.
