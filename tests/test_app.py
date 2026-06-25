@@ -51,7 +51,7 @@ class HospitalManagementSystemTest(unittest.TestCase):
             follow_redirects=True,
         )
         self.assertIn(b"Appointment booked and bill generated", response.data)
-        self.assertIn(b"Dr. Dharmender Chauhan", response.data)
+        self.assertIn(b"Dr. Dushyant Chauhan", response.data)
         self.assertIn(b"Unpaid", response.data)
 
     def test_doctor_can_prescribe_after_patient_books(self):
@@ -79,7 +79,7 @@ class HospitalManagementSystemTest(unittest.TestCase):
         )
         self.client.get("/logout", follow_redirects=True)
 
-        self.login("dharmender@hms.local", "doctor123")
+        self.login("Dushyant@hms.local", "doctor123")
         response = self.client.post(
             "/doctor/prescribe/1",
             data={

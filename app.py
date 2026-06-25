@@ -154,7 +154,7 @@ def create_app(database_path=None):
                 if quick_role == "admin":
                     user = get_user_by_email("admin@hms.local")
                 elif quick_role == "doctor":
-                    user = get_user_by_email("dharmender@hms.local")
+                    user = get_user_by_email("Dushyant@hms.local")
                 elif quick_role == "patient":
                     user = get_user_by_email("patient@example.com")
                     if not user:
@@ -410,7 +410,7 @@ def init_db():
     db = get_db()
     db.executescript(SCHEMA)
     seed_user("admin", "Admin Desk", "admin@hms.local", "9999999999", None, 0, "admin123")
-    seed_user("doctor", "Dr. Dharmender Chauhan", "dharmender@hms.local", "9000011111", "Cardiology", 1000, "doctor123")
+    seed_user("doctor", "Dr. Dushyant Chauhan", "Dushyant@hms.local", "9000011111", "Cardiology", 1000, "doctor123")
     seed_user("doctor", "Dr. Rishita Sorout", "rishita@hms.local", "9000022222", "Neurology", 1500, "doctor123")
     seed_user("doctor", "Dr. Aarti Jakhad", "aarti@hms.local", "9000033333", "General Medicine", 670, "doctor123")
     db.commit()
@@ -437,7 +437,7 @@ def login_required(role=None):
                 if role == "admin":
                     user = get_user_by_email("admin@hms.local")
                 elif role == "doctor":
-                    user = get_user_by_email("dharmender@hms.local")
+                    user = get_user_by_email("Dushyant@hms.local")
                 else:
                     user = get_user_by_email("patient@example.com")
                     if not user:

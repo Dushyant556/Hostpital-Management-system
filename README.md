@@ -36,7 +36,7 @@ If you prefer to log in manually via the [Sign In Page](https://hospital-managem
 | Role | Name | Email | Password | Specialty / Fee |
 | :--- | :--- | :--- | :--- | :--- |
 | **Admin** | Admin Desk | `admin@hms.local` | `admin123` | Control Panel |
-| **Doctor** | Dr. Dharmender Chauhan | `dharmender@hms.local` | `doctor123` | Cardiology (₹1000) |
+| **Doctor** | Dr. Dushyant Chauhan | `Dushyant@hms.local` | `doctor123` | Cardiology (₹1000) |
 | **Doctor** | Dr. Rishita Sorout | `rishita@hms.local` | `doctor123` | Neurology (₹1500) |
 | **Doctor** | Dr. Aarti Jakhad | `aarti@hms.local` | `doctor123` | General Medicine (₹670) |
 | **Patient** | Demo Patient | `patient@example.com` | `patient123` | Auto-Seeded |
